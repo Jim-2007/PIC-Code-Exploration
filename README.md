@@ -34,9 +34,7 @@ $$\mathbf{v}'=\mathbf{v}^-+\mathbf{v}^-\times\mathbf{t},\qquad \mathbf{v}^+=\mat
 
 $$\mathbf{v}^{n+1/2}=\mathbf{v}^++\frac{q\Delta t}{2m}\mathbf{E},\qquad \mathbf{x}^{n+1}=\mathbf{x}^n+\mathbf{v}^{n+1/2}\Delta t$$
 
-- The rotation conserves speed and turns the velocity by `2 arctan(qB dt / 2m)`.
 - With `B = 0` it reduces to leapfrog, which is what the 1D PIC code uses.
-- Choose `dt` so that `w_c dt` is at most about 0.3.
 - **Relativistic version:** evolve `u = gamma v` instead of `v`, with `gamma = sqrt(1 + u^2/c^2)` taken from `u^-`.
 
 ## Running it

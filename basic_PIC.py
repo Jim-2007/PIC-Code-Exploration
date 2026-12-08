@@ -29,7 +29,7 @@ macro_q_e = L / N_p * n_e * -q
 macro_m_e = L / N_p * n_e * m_e
 
 macro_q_i = L / N_p * n_i * q 
-macro_m_i = L / N_p * n_i * m_i
+macro_m_i = L / N_p * n_i * m_i  
 
 w_p = 1 # np.sqrt(n_e * q_e**2 / (eps_0 * m_e)) # plasma frequency
 debye_length = v_th / w_p # debye length
@@ -199,95 +199,6 @@ def plot_phase_space(x, v):
     plt.grid()
     plt.show()
 
-def animate_phase_space(x_hist, v_hist, t_hist, L, v_th, stride=10):
-    """Plots the phase space distribution and animates its evolution
-    over time.
-    
-    Parameters
-    ----------
-    x_hist: list
-        positions of each particle and their
-        evolutions
-    v_hist: list
-        velocities of each particle and their evolutions
-    t_hist: list
-        the time at each point
-    L: float
-        limit to be plotted on x-axis is +-L
-    v_th: float
-        thermal velocity, +-4*v_th is the y-axis limit  
-    stride=10: int
-        the function will only plot the stride'th frame,
-        so by default, it's only plotting every 10th frame
-    """
-
-    fig, ax = plt.subplots(figsize=(6, 5))
-    sc = ax.scatter(x_hist[0], v_hist[0], s=2)                                  
-    title = ax.text(0.5, 1.02, "", transform=ax.transAxes, ha="center")
-    ax.set_xlim(0, L)
-    ax.set_ylim(-4 * v_th, 4 * v_th)
-    ax.set_xlabel("position")
-    ax.set_ylabel("velocity")
-
-    def update(frame):                                                
-        sc.set_offsets(np.column_stack([x_hist[frame], v_hist[frame]]))
-        title.set_text(f"t = {t_hist[frame]:.2f}")
-        return sc, title
-
-    ani = animation.FuncAnimation(fig, update,                       
-                                frames=range(0, len(t_hist), stride),
-                                interval=30, blit=True)
-    return fig, ani
-
-def animate_i_e_phase_space(x_e_hist, x_i_hist, v_e_hist, v_i_hist, t_hist, L, v_th, stride=10):
-    """Animates the phase space distribution but includes 
-    both ions and electrons in the same plot
-    
-    Parameters
-        ----------
-        x_e_hist: list
-            positions of each electron and their
-            evolutions
-        x_i_hist: list
-            positions of each ion and their
-            evolutions
-        v_e_hist: list
-            velocities of each electron and their evolutions
-        v_i_hist: list
-            velocities of each ion and their evolutions
-        t_hist: list
-            the time at each point
-        L: float
-            limit to be plotted on x-axis is +-L
-        v_th: float
-            thermal velocity, +-4*v_th is the y-axis limit  
-        stride=10: int
-            the function will only plot the stride'th frame,
-            so by default, it's only plotting every 10th frame
-        """
-
-    fig, ax = plt.subplots(figsize=(6, 5))
-    sc_e = ax.scatter(x_e_hist[0], v_e_hist[0], s=2, color="blue", label="electrons")                                  
-    sc_i = ax.scatter(x_i_hist[0], v_i_hist[0], s=2, color="red", label="ions")  
-    
-    title = ax.text(0.5, 1.02, "", transform=ax.transAxes, ha="center")
-    ax.set_xlim(0, L)
-    ax.set_ylim(-4 * v_th, 4 * v_th)
-    ax.set_xlabel("position")
-    ax.set_ylabel("velocity")
-    ax.legend()
-
-    def update(frame):                                                
-        sc_e.set_offsets(np.column_stack([x_e_hist[frame], v_e_hist[frame]]))
-        sc_i.set_offsets(np.column_stack([x_i_hist[frame], v_i_hist[frame]]))
-        title.set_text(f"t = {t_hist[frame]:.2f}")  
-        return sc_e, sc_i, title
-
-    ani = animation.FuncAnimation(fig, update,                       
-                                frames=range(0, len(t_hist), stride),
-                                interval=30, blit=True)
-    return fig, ani
-
 
 # ========== FIELD GATHER ==========
 def gather(E, cell_idx, frac):
@@ -431,13 +342,6 @@ def simulation_loop(L, dx,
 
 if __name__ == "__main__":
 
-    out = simulation_loop(L, x_e, x_i, v_e, v_i,
+    out = simulation_loop(L, dx, x_e, x_i, v_e, v_i,
                         macro_q_e, macro_q_i, macro_m_e, macro_m_i,
-                        dx, dt, n_dt=50000, save_every=50, sub=5)
-
-    np.savez("pic_run_two_beams.npz", **out, L=L, v_th=v_th, dt=dt)
-
-    fig, ani = animate_i_e_phase_space(out["x_e"], out["x_i"], out["v_e"], out["v_i"],
-                                        out["t"], L, v_th, stride=1)
-    ani.save("ion_electron__two_beams_run.gif", writer="pillow", fps=30)
-    plt.show()
+                        dt, n_dt=50000, save_every=50, sub=5)

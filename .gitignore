@@ -1,4 +1,5 @@
 /venv
 /*.npz
-read_function.py
+/1D1V_data
+/1D3V_electrostatic_PIC
 

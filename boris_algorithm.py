@@ -2,15 +2,15 @@ import numpy as np
 import matplotlib.pyplot as plt
 import scipy.constants as const
 
-q = -const.e  # charge of the particle
-m = const.m_e  # mass of the particle
+q = -const.e # charge of the particle
+m = const.m_e # mass of the particle
 c = const.c
 
-vec_E = np.array([15, 0, 1])  # electric field
-vec_B = np.array([0, 10, 0])  # magnetic field
+vec_E = np.array([15, 0, 1]) # electric field
+vec_B = np.array([0, 10, 0]) # magnetic field
 
-x_0 = np.array([0, 0, 0])  # initial position
-v_0 = np.array([0.8*c, 1, 0])  # initial velocity
+x_0 = np.array([0, 0, 0]) # initial position
+v_0 = np.array([0.8*c, 1, 0]) # initial velocity
 
 omega_c = abs(q) * np.linalg.norm(vec_B) / m
 T = 2 * np.pi / omega_c
